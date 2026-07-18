@@ -35,7 +35,7 @@ const connectedUsers = new Map();
 
 // When user connects
 io.on("connection", (socket) => {
-  console.log("⚡ New client connected:", socket.id);
+  console.log("New client connected:", socket.id);
 
   socket.on("register", (userId) => {
     connectedUsers.set(userId, socket.id);
@@ -43,7 +43,7 @@ io.on("connection", (socket) => {
   });
 
   socket.on("disconnect", () => {
-    console.log("❌ Client disconnected:", socket.id);
+    console.log("Client disconnected:", socket.id);
     for (let [key, value] of connectedUsers.entries()) {
       if (value === socket.id) {
         connectedUsers.delete(key);
@@ -83,7 +83,7 @@ app.get("/", (req, res) => {
   res.send("Backend is working 🚀");
 });
 
-// 🔐 Protected Route (Admin Only)
+// Protected Route (Admin Only)
 app.get(
   "/api/admin",
   protect,
@@ -93,7 +93,7 @@ app.get(
   }
 );
 
-// 🔐 Protected Route (All Roles)
+// Protected Route (All Roles)
 app.get(
   "/api/dashboard",
   protect,

@@ -9,7 +9,7 @@ function ProtectedRoute({ children, allowedRoles }) {
     return <Navigate to="/" replace />;
   }
 
-  //  Role validation (only if roles provided)
+  //  Role validation 
   if (allowedRoles && allowedRoles.length > 0) {
     const userString = localStorage.getItem("user");
 
@@ -36,7 +36,7 @@ function ProtectedRoute({ children, allowedRoles }) {
 
     } catch (error) {
       console.error("User parsing error:", error);
-      return children; // Don't logout on parsing error
+      return children; 
     }
   }
 

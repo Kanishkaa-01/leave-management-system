@@ -166,6 +166,4 @@ router.get(
   getFacultySummary
 );
 
-
-
 module.exports = router;

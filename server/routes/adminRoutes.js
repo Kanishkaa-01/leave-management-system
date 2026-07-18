@@ -11,7 +11,7 @@ router.get("/dashboard", protect, adminOnly, getAdminDashboard);
 
 // ================= USER MANAGEMENT (ADMIN ONLY) =================
 
-// Create User (Admin creates HOD / Faculty / Admin)
+// Create User 
 router.post("/users", protect, adminOnly, adminUserController.createUser);
 
 // Get All Users

@@ -301,7 +301,7 @@ function HODProfile() {
               </div>
             </div>
 
-            {/* Quick Stats: Blue/Emerald accents */}
+            {/* Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10 pt-8 border-t border-slate-200">
               <div className="bg-blue-50/40 p-4 rounded-2xl border border-blue-50">
                 <p className="text-sm font-black text-slate-400 uppercase tracking-widest mb-1 flex items-center gap-2">

@@ -82,7 +82,6 @@ exports.changePassword = async (req, res) => {
     } = req.body;
 
     // ================= VALIDATIONS =================
-
     // Check empty fields
     if (
       !currentPassword ||
@@ -122,7 +121,6 @@ exports.changePassword = async (req, res) => {
     }
 
     // ================= FIND USER =================
-
     const user = await User.findById(req.user.id);
 
     if (!user) {
@@ -133,7 +131,6 @@ exports.changePassword = async (req, res) => {
     }
 
     // ================= VERIFY CURRENT PASSWORD =================
-
     const isMatch = await bcrypt.compare(
       currentPassword,
       user.password
@@ -147,7 +144,6 @@ exports.changePassword = async (req, res) => {
     }
 
     // ================= HASH NEW PASSWORD =================
-
     const salt = await bcrypt.genSalt(10);
 
     user.password = await bcrypt.hash(
@@ -158,7 +154,6 @@ exports.changePassword = async (req, res) => {
     await user.save();
 
     // ================= SUCCESS RESPONSE =================
-
     res.status(200).json({
       success: true,
       message: "Password updated successfully",
@@ -383,7 +378,7 @@ exports.createUser = async (req, res) => {
     const newUser = await User.create({
       name,
       email,
-      password: password, // plain text — model will hash it
+      password: password, 
       role,
       department: department || null,
       status: status || "Active",

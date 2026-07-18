@@ -27,7 +27,7 @@ exports.markAsRead = async (req, res) => {
       return res.status(404).json({ message: "Notification not found" });
     }
 
-    // 🔒 Security check
+    // Security check
     if (notification.recipient.toString() !== req.user.id) {
       return res.status(403).json({ message: "Access denied" });
     }
@@ -41,7 +41,6 @@ exports.markAsRead = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
-
 
 // ================= MARK ALL AS READ =================
 exports.markAllAsRead = async (req, res) => {
@@ -58,7 +57,6 @@ exports.markAllAsRead = async (req, res) => {
   }
 };
 
-
 // ================= DELETE NOTIFICATION =================
 exports.deleteNotification = async (req, res) => {
   try {
@@ -68,7 +66,7 @@ exports.deleteNotification = async (req, res) => {
       return res.status(404).json({ message: "Notification not found" });
     }
 
-    // 🔒 Security check
+    // Security check
     if (notification.recipient.toString() !== req.user.id) {
       return res.status(403).json({ message: "Access denied" });
     }

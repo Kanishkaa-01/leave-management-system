@@ -201,7 +201,7 @@ exports.previewWorkingDays = async (req, res) => {
 
     let workingDays;
 
-    // HALF DAY FIRST
+    // HALF DAY 
     if (isHalfDayBool) {
       if (start.toDateString() !== end.toDateString()) {
         return res.status(400).json({
@@ -530,8 +530,6 @@ exports.getPendingLeaves = async (req, res) => {
 
     if (req.user.role === "hod") {
       const hod = await User.findById(req.user.id);
-
-      // Direct DB filtering using leave.department
       leaves = await Leave.find({
         status: "pending",
         department: hod.department,
@@ -596,8 +594,6 @@ exports.getRecentLeaves = async (req, res) => {
     // ===== HOD =====
     if (req.user.role === "hod") {
       const hod = await User.findById(req.user.id);
-
-      // Direct DB filtering by department
       leaves = await Leave.find({ department: hod.department })
         .populate("faculty", "name department")
         .sort({ updatedAt: -1 })
@@ -655,7 +651,7 @@ exports.getLeaveCalendar = async (req, res) => {
           "_id leaveType fromDate toDate status faculty reason isHalfDay halfDaySession",
         );
 
-      // Remove null faculty (important)
+      // Remove null faculty 
       leaves = leaves.filter((leave) => leave.faculty !== null);
     }
 
@@ -781,7 +777,6 @@ exports.getAllLeavesAdmin = async (req, res) => {
     }
 
     /* ================= PAGINATION ================= */
-
     const totalRecords = leaves.length;
     const totalPages = Math.ceil(totalRecords / limit);
 
@@ -960,7 +955,7 @@ exports.getFacultySummary = async (req, res) => {
     const start = new Date(startDate);
     const end = new Date(endDate);
 
-    // 1️⃣ Fetch ALL faculty users
+    // Fetch ALL faculty users
     const facultyFilter = { role: "faculty" };
 
     if (department) {
@@ -972,7 +967,7 @@ exports.getFacultySummary = async (req, res) => {
       "name",
     );
 
-    // 2️⃣ Fetch approved leaves in range
+    // Fetch approved leaves in range
     const leaveFilter = {
       status: "approved",
       fromDate: { $lte: end },
@@ -985,7 +980,7 @@ exports.getFacultySummary = async (req, res) => {
 
     const leaves = await Leave.find(leaveFilter);
 
-    // 3️⃣ Initialize summary map with ALL faculty
+    // Initialize summary map with ALL faculty
     const summaryMap = {};
 
     facultyList.forEach((faculty) => {
@@ -1004,7 +999,7 @@ exports.getFacultySummary = async (req, res) => {
       };
     });
 
-    // 4️⃣ Add leave data
+    // Add leave data
     const calculateDays = (from, to, isHalfDay) => {
       if (isHalfDay) return 0.5;
       const diff = new Date(to) - new Date(from);

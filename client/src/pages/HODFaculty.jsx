@@ -116,7 +116,6 @@ function HODFaculty() {
                 <p className="text-sm text-gray-900">{f.designation}</p>
               </div>
 
-              {/* DIVIDER BEFORE DETAILS */}
               <div className="border-t my-4"></div>
 
               {/* DETAILS */}
@@ -160,7 +159,6 @@ function HODFaculty() {
                 </div>
               </div>
 
-              {/* DIVIDER BEFORE LEAVE BALANCE */}
               <div className="border-t my-4"></div>
 
               {/* LEAVE BALANCE */}

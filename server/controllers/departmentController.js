@@ -51,9 +51,7 @@ exports.createDepartment = async (req, res) => {
   }
 };
 
-// ============================================
-// GET ALL DEPARTMENTS (WITH ANALYTICS)
-// ============================================
+// GET ALL DEPARTMENTS 
 exports.getDepartments = async (req, res) => {
   try {
     const departments = await Department.find()
@@ -97,9 +95,7 @@ exports.getDepartments = async (req, res) => {
   }
 };
 
-// ============================================
 // GET SINGLE DEPARTMENT DETAILS
-// ============================================
 exports.getDepartmentById = async (req, res) => {
   try {
     const dept = await Department.findById(req.params.id)
@@ -145,9 +141,7 @@ exports.getDepartmentById = async (req, res) => {
   }
 };
 
-// ============================================
 // UPDATE DEPARTMENT
-// ============================================
 exports.updateDepartment = async (req, res) => {
   try {
     const dept = await Department.findById(req.params.id);
@@ -169,9 +163,7 @@ exports.updateDepartment = async (req, res) => {
   }
 };
 
-// ============================================
 // ASSIGN / CHANGE HOD
-// ============================================
 exports.assignHOD = async (req, res) => {
   try {
     const { hodName } = req.body;
@@ -217,9 +209,7 @@ exports.assignHOD = async (req, res) => {
   }
 };
 
-// ============================================
 // DELETE DEPARTMENT
-// ============================================
 exports.deleteDepartment = async (req, res) => {
   try {
     const dept = await Department.findById(req.params.id);
@@ -235,9 +225,7 @@ exports.deleteDepartment = async (req, res) => {
   }
 };
 
-// ============================================
 // GET ALL HOD USERS
-// ============================================
 exports.getAllHODs = async (req, res) => {
   try {
     const hods = await User.find({ role: "hod" })

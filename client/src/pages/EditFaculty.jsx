@@ -100,18 +100,17 @@ function EditFaculty() {
     try {
       setLoading(true);
 
-      // ✅ FIX: Send only the fields the backend needs — clean payload
+
       const payload = {
         name: form.name,
         email: form.email,
         phone: form.phone,
-        employeeId: form.employeeId,   // ✅ was being sent but backend ignored it — now fixed on both sides
+        employeeId: form.employeeId,   
         designation: form.designation,
         status: form.status,
         leaveBalance: form.leaveBalance,
       };
 
-      // Only include password if the HOD typed a new one
       if (password) {
         payload.password = password;
       }
@@ -212,7 +211,7 @@ function EditFaculty() {
               className="border p-3 rounded-lg"
               placeholder="Phone Number"
             />
-            {/* ✅ employeeId field — now properly included in payload */}
+
             <input
               name="employeeId"
               value={form.employeeId || ""}

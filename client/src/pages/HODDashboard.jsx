@@ -78,7 +78,7 @@ function HODDashboard() {
               {greeting}, {user?.name}!
             </h1>
             <p className="text-sm opacity-90 mt-1">
-              Here’s your Department Leave Overview.
+              Here's your Department Leave Overview.
             </p>
           </div>
           <div className="text-right text-sm opacity-90">{today}</div>

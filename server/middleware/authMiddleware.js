@@ -1,7 +1,6 @@
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 
-
 // ================== PROTECT ROUTES ==================
 exports.protect = async (req, res, next) => {
   try {
@@ -51,8 +50,6 @@ exports.adminOnly = (req, res, next) => {
   next();
 };
 
-
-
 // ================== HOD ONLY ==================
 exports.hodOnly = (req, res, next) => {
 
@@ -64,8 +61,6 @@ exports.hodOnly = (req, res, next) => {
 
   next();
 };
-
-
 
 // ================== FACULTY ONLY ==================
 exports.facultyOnly = (req, res, next) => {

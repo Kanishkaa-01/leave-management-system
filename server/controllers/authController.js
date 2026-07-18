@@ -12,12 +12,10 @@ exports.register = async (req, res) => {
       return res.status(400).json({ message: "User already exists" });
     }
 
-    // ✅ FIX: Do NOT manually hash the password here.
-    // The User model's pre("save") hook handles hashing automatically.
     const user = await User.create({
       name,
       email,
-      password: password, // plain text — model will hash it
+      password: password, 
       role,
       department,
     });
@@ -118,8 +116,6 @@ exports.forgotPassword = async (req, res) => {
       });
     }
 
-    // ✅ FIX: Assign plain text password — the pre("save") hook will hash it.
-    // Do NOT manually bcrypt.hash() before user.save(), that causes double hashing.
     user.password = password;
     await user.save();
 
