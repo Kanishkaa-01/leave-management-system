@@ -12,15 +12,16 @@
 
 </p>
 
-A full-stack **Employee Leave Management System** developed using the **MERN Stack** (MongoDB, Express.js, React.js, Node.js).
+A MERN Stack-based **Employee Leave Management System** designed to automate and streamline the leave management process for educational institutions.
 
-Developed as an **Academic Field Project** for **Ramnarain Ruia Autonomous College, Mumbai**, the application digitizes faculty leave management through secure authentication, role-based access control, automated approval workflows, and centralized leave records.
+Developed as an **Academic Field Project** for **Ramnarain Ruia Autonomous College, Mumbai**, the application provides a secure, role-based platform for managing the complete leave lifecycle—from leave application and approval workflows to leave balance tracking, notifications, analytics, and reporting. By replacing manual paperwork with an automated digital solution, the system improves efficiency, transparency, and administrative productivity while delivering an intuitive and responsive user experience.
 
 ---
 
 # Table of Contents
 
 - [Project Background](#project-background)
+- [Client](#client)
 - [Problem Statement](#problem-statement)
 - [Objectives](#objectives)
 - [Features](#features)
