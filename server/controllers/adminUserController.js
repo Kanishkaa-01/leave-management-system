@@ -49,7 +49,7 @@ exports.updateUser = async (req, res) => {
     user.name = req.body.name;
     user.email = req.body.email;
     user.role = req.body.role;
-    user.department = req.body.department;
+    user.department = req.body.role === "admin" ? null : (req.body.department || null);
     user.status = req.body.status;
 
     if (req.body.password && req.body.password.trim() !== "") {

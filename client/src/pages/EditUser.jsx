@@ -88,7 +88,7 @@ function EditUser() {
         name: form.name,
         email: form.email,
         role: form.role,
-        department: form.department,
+        department: form.role === "admin" ? null : form.department,
         status: form.status,
       };
 
@@ -234,10 +234,11 @@ function EditUser() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* DEPARTMENT */}
-                <div>
-                  <label className="block text-sm font-medium text-gray-600 mb-2">
-                    Department
-                  </label>
+                {form.role !== "admin" && (
+                  <div>
+                    <label className="block text-sm font-medium text-gray-600 mb-2">
+                      Department
+                    </label>
 
                   <select
                     name="department"
@@ -254,6 +255,7 @@ function EditUser() {
                     ))}
                   </select>
                 </div>
+                )}
 
                 {/* STATUS */}
                 <div>
