@@ -20,20 +20,18 @@ Developed as an **Academic Field Project** for **Ramnarain Ruia Autonomous Colle
 
 # Table of Contents
 
-* Project Background
-* Problem Statement
-* Objectives
-* Features
-* Technology Stack
-* System Architecture
-* Installation
-* User Roles
-* Security Features
-* Screenshots
-* Future Enhancements
-* License
-* Disclaimer
-* Author
+- [Project Background](#project-background)
+- [Problem Statement](#problem-statement)
+- [Objectives](#objectives)
+- [Features](#features)
+- [Technology Stack](#technology-stack)
+- [Installation](#installation)
+- [User Roles](#user-roles)
+- [Screenshots](#screenshots)
+- [Future Enhancements](#future-enhancements)
+- [License](#license)
+- [Disclaimer](#disclaimer)
+- [Author](#author)
 
 ---
 
@@ -229,20 +227,117 @@ npm start
 ---
 
 # Screenshots
+**Login Page**
 
-Add screenshots here.
+<img width="640" height="277" alt="image" src="https://github.com/user-attachments/assets/67be5946-bf51-4e26-ad76-08aa89e5f7b7" />
 
-| Login     | Admin Dashboard |
-| --------- | --------------- |
-| *(Image)* | *(Image)*       |
+---
 
-| Faculty Dashboard | HOD Dashboard |
-| ----------------- | ------------- |
-| *(Image)*         | *(Image)*     |
+**Faculty Dashboard**
 
-| Leave Application | Reports   |
-| ----------------- | --------- |
-| *(Image)*         | *(Image)* |
+<img width="632" height="297" alt="image" src="https://github.com/user-attachments/assets/2e0fb27d-e609-417c-8810-1e7b9ce1959b" />
+
+---
+
+**Apply Leave**
+
+<img width="639" height="294" alt="image" src="https://github.com/user-attachments/assets/e98c2dbe-cd10-46d3-97a7-f600c4b77891" />
+
+---
+
+**My Leave Requests**
+
+<img width="627" height="296" alt="image" src="https://github.com/user-attachments/assets/308d496a-6fa0-40c0-ad46-a28b21b0b7e5" />
+
+---
+
+**Leave Calendar**
+
+<img width="630" height="298" alt="image" src="https://github.com/user-attachments/assets/12c34e43-ee7d-4638-b97b-733c76ff60a0" />
+
+---
+
+**Leave Analytics**
+
+<img width="632" height="298" alt="image" src="https://github.com/user-attachments/assets/d286f684-363e-4113-8da3-cddd89323342" />
+
+---
+
+**Notifications**
+
+<img width="629" height="299" alt="image" src="https://github.com/user-attachments/assets/a7b1145c-d841-4b9a-800a-ef3bc89e6023" />
+
+---
+
+**HOD Dashboard**
+
+<img width="636" height="296" alt="image" src="https://github.com/user-attachments/assets/b3f8fc46-b00c-4749-8f41-f0a60299b28d" />
+
+---
+
+**Pending Requests**
+
+<img width="940" height="438" alt="image" src="https://github.com/user-attachments/assets/da77446b-f8a5-4729-86c8-aafb984dd5c5" />
+
+---
+
+**All Requests**
+
+<img width="632" height="296" alt="image" src="https://github.com/user-attachments/assets/b7ab2f9f-bb8c-4656-94b5-c23cffcb122a" />
+
+---
+
+**Department Leave Calendar**
+
+<img width="632" height="296" alt="image" src="https://github.com/user-attachments/assets/e98bf4a3-99e9-475e-a6fb-c7f6043bad85" />
+
+---
+
+**Manage Faculty**
+
+<img width="631" height="299" alt="image" src="https://github.com/user-attachments/assets/c387825e-3652-4211-8be2-22179afbab95" />
+
+---
+
+**Department Leave Analytics**
+
+<img width="632" height="298" alt="image" src="https://github.com/user-attachments/assets/1600b6b3-844b-4572-96f5-19ec42b9adb2" />
+
+---
+
+**Notifications**
+
+<img width="630" height="299" alt="image" src="https://github.com/user-attachments/assets/984cfd9c-8585-4046-8ca2-10ac267c011f" />
+
+---
+
+**Admin Dashboard**
+
+<img width="637" height="300" alt="image" src="https://github.com/user-attachments/assets/6829ff87-3682-4aa3-8f4a-425ebe9a15cf" />
+
+---
+
+**Users**
+
+<img width="631" height="297" alt="image" src="https://github.com/user-attachments/assets/182bd07a-886d-400b-b998-0daafaf317f3" />
+
+---
+
+**Departments**
+
+<img width="631" height="296" alt="image" src="https://github.com/user-attachments/assets/fd5c3f60-419b-4ecf-a851-797fa7e7f817" />
+
+---
+
+**Leave Records**
+
+<img width="631" height="299" alt="image" src="https://github.com/user-attachments/assets/47c9d82c-cf74-4b5f-84b2-1c9c2a435e32" />
+
+---
+
+**Monthly Leave Reports**
+
+<img width="632" height="302" alt="image" src="https://github.com/user-attachments/assets/42598179-b02f-4c8a-89d2-9b8239b26bbe" />
 
 ---
 
