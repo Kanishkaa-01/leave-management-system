@@ -23,9 +23,12 @@ function EditUser() {
   // Fetch departments
   useEffect(() => {
     const fetchDepartments = async () => {
-      const res = await fetch("http://localhost:5000/api/departments", {
-        headers: { Authorization: "Bearer " + token },
-      });
+      const res = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/departments",
+        {
+          headers: { Authorization: "Bearer " + token },
+        },
+      );
       const data = await res.json();
       setDepartments(data);
     };
@@ -35,43 +38,41 @@ function EditUser() {
 
   // Fetch user
   useEffect(() => {
-  const fetchUser = async () => {
-    try {
-      const res = await fetch(
-        `http://localhost:5000/api/admin/users/${id}`,
-        {
-          headers: {
-            Authorization: "Bearer " + token,
+    const fetchUser = async () => {
+      try {
+        const res = await fetch(
+          `https://leave-management-system-cp8o.onrender.com/api/admin/users/${id}`,
+          {
+            headers: {
+              Authorization: "Bearer " + token,
+            },
           },
+        );
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          toast.error(data.message || "Failed to fetch user");
+          return;
         }
-      );
 
-      const data = await res.json();
+        const user = data.user || data;
 
-      if (!res.ok) {
-        toast.error(data.message || "Failed to fetch user");
-        return;
+        setForm({
+          name: user.name || "",
+          email: user.email || "",
+          password: "",
+          role: user.role || "faculty",
+          department: user.department?._id || "",
+          status: user.status || "Active",
+        });
+      } catch {
+        toast.error("Server error while fetching user");
       }
+    };
 
-      const user = data.user || data;
-
-      setForm({
-        name: user.name || "",
-        email: user.email || "",
-        password: "",
-        role: user.role || "faculty",
-        department: user.department?._id || "",
-        status: user.status || "Active",
-      });
-
-    } catch {
-      toast.error("Server error while fetching user");
-    }
-  };
-
-  fetchUser();
-}, [id, token]);
-
+    fetchUser();
+  }, [id, token]);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -97,14 +98,17 @@ function EditUser() {
         payload.password = form.password;
       }
 
-      const res = await fetch(`http://localhost:5000/api/admin/users/${id}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + token,
+      const res = await fetch(
+        `https://leave-management-system-cp8o.onrender.com/api/admin/users/${id}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + token,
+          },
+          body: JSON.stringify(payload),
         },
-        body: JSON.stringify(payload),
-      });
+      );
 
       const data = await res.json();
 
@@ -240,21 +244,21 @@ function EditUser() {
                       Department
                     </label>
 
-                  <select
-                    name="department"
-                    value={form.department}
-                    onChange={handleChange}
-                    className="w-full border border-gray-300 p-3 rounded-xl focus:ring-2 focus:ring-slate-500 outline-none transition"
-                  >
-                    <option value="">Select Department</option>
+                    <select
+                      name="department"
+                      value={form.department}
+                      onChange={handleChange}
+                      className="w-full border border-gray-300 p-3 rounded-xl focus:ring-2 focus:ring-slate-500 outline-none transition"
+                    >
+                      <option value="">Select Department</option>
 
-                    {departments.map((d) => (
-                      <option key={d._id} value={d._id}>
-                        {d.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                      {departments.map((d) => (
+                        <option key={d._id} value={d._id}>
+                          {d.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 )}
 
                 {/* STATUS */}

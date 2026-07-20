@@ -28,11 +28,14 @@ function EditFaculty() {
   useEffect(() => {
     const fetchFaculty = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/users/faculty", {
-          headers: {
-            Authorization: "Bearer " + localStorage.getItem("token"),
+        const res = await fetch(
+          "https://leave-management-system-cp8o.onrender.com/api/users/faculty",
+          {
+            headers: {
+              Authorization: "Bearer " + localStorage.getItem("token"),
+            },
           },
-        });
+        );
 
         const data = await res.json();
 
@@ -100,12 +103,11 @@ function EditFaculty() {
     try {
       setLoading(true);
 
-
       const payload = {
         name: form.name,
         email: form.email,
         phone: form.phone,
-        employeeId: form.employeeId,   
+        employeeId: form.employeeId,
         designation: form.designation,
         status: form.status,
         leaveBalance: form.leaveBalance,
@@ -116,7 +118,7 @@ function EditFaculty() {
       }
 
       const res = await fetch(
-        `http://localhost:5000/api/users/faculty/${id}`,
+        `https://leave-management-system-cp8o.onrender.com/api/users/faculty/${id}`,
         {
           method: "PUT",
           headers: {
@@ -124,7 +126,7 @@ function EditFaculty() {
             Authorization: "Bearer " + localStorage.getItem("token"),
           },
           body: JSON.stringify(payload),
-        }
+        },
       );
 
       const data = await res.json();
@@ -135,7 +137,7 @@ function EditFaculty() {
       }
 
       setSuccess(true);
-      toast.success("Faculty Updated Successfully!");
+      toast.success("Faculty updated successfully");
 
       setTimeout(() => {
         navigate("/hod/faculty");
@@ -182,7 +184,6 @@ function EditFaculty() {
       <h1 className="text-2xl font-bold mb-6 text-blue-900">Edit Faculty</h1>
 
       <form className="bg-white p-8 rounded-xl shadow-lg space-y-8">
-
         {/* BASIC INFO */}
         <div>
           <h2 className="text-lg font-semibold text-gray-700 mb-4">
@@ -305,8 +306,8 @@ function EditFaculty() {
           {loading
             ? "Updating..."
             : success
-            ? "Updated Successfully ✓"
-            : "Update Faculty"}
+              ? "Updated Successfully ✓"
+              : "Update Faculty"}
         </button>
       </form>
 

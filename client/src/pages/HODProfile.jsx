@@ -77,9 +77,12 @@ function HODProfile() {
 
   const fetchProfile = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/users/profile", {
-        headers: { Authorization: "Bearer " + localStorage.getItem("token") },
-      });
+      const res = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/users/profile",
+        {
+          headers: { Authorization: "Bearer " + localStorage.getItem("token") },
+        },
+      );
       const data = await res.json();
       const nameParts = data.name ? data.name.split(" ") : ["", ""];
 
@@ -119,14 +122,17 @@ function HODProfile() {
         maritalStatus: profile.maritalStatus?.toLowerCase(),
       };
 
-      const res = await fetch("http://localhost:5000/api/users/profile", {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + localStorage.getItem("token"),
+      const res = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/users/profile",
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + localStorage.getItem("token"),
+          },
+          body: JSON.stringify(payload),
         },
-        body: JSON.stringify(payload),
-      });
+      );
 
       if (res.ok) {
         toast.success("Profile updated successfully");
@@ -175,7 +181,7 @@ function HODProfile() {
       setSaving(true);
 
       const res = await fetch(
-        "http://localhost:5000/api/users/update-password",
+        "https://leave-management-system-cp8o.onrender.com/api/users/update-password",
         {
           method: "PUT",
           headers: {

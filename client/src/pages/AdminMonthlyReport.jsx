@@ -17,9 +17,12 @@ function AdminMonthlyReport() {
 
   const fetchDepartments = useCallback(async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/departments", {
-        headers: { Authorization: "Bearer " + token },
-      });
+      const res = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/departments",
+        {
+          headers: { Authorization: "Bearer " + token },
+        },
+      );
 
       const data = await res.json();
 
@@ -51,7 +54,7 @@ function AdminMonthlyReport() {
       const query = new URLSearchParams(params).toString();
 
       const res = await fetch(
-        `http://localhost:5000/api/leaves/admin/monthly-report?${query}`,
+        `https://leave-management-system-cp8o.onrender.com/api/leaves/admin/monthly-report?${query}`,
         {
           headers: { Authorization: "Bearer " + token },
         },
@@ -72,52 +75,52 @@ function AdminMonthlyReport() {
     }
   }, [month, year, department, token]);
 
-const exportToExcel = async () => {
-  try {
-    if (!month || !year) {
-      toast.error("Select month and year");
-      return;
-    }
-
-    const params = new URLSearchParams({
-      month,
-      year,
-      department: department || "",
-      format: "excel",
-    });
-
-    const res = await fetch(
-      `http://localhost:5000/api/leaves/admin/monthly-report?${params.toString()}`,
-      {
-        headers: {
-          Authorization: "Bearer " + token,
-        },
+  const exportToExcel = async () => {
+    try {
+      if (!month || !year) {
+        toast.error("Select month and year");
+        return;
       }
-    );
 
-    if (!res.ok) {
-      toast.error("Failed to download report");
-      return;
+      const params = new URLSearchParams({
+        month,
+        year,
+        department: department || "",
+        format: "excel",
+      });
+
+      const res = await fetch(
+        `https://leave-management-system-cp8o.onrender.com/api/leaves/admin/monthly-report?${params.toString()}`,
+        {
+          headers: {
+            Authorization: "Bearer " + token,
+          },
+        },
+      );
+
+      if (!res.ok) {
+        toast.error("Failed to download report");
+        return;
+      }
+
+      const blob = await res.blob();
+
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+
+      a.href = url;
+      a.download = `monthly-leave-report-${month}-${year}.xlsx`;
+
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("Export error:", error);
+      toast.error("Server error");
     }
-
-    const blob = await res.blob();
-
-    const url = window.URL.createObjectURL(blob);
-    const a = document.createElement("a");
-
-    a.href = url;
-    a.download = `monthly-leave-report-${month}-${year}.xlsx`;
-
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-
-    window.URL.revokeObjectURL(url);
-  } catch (error) {
-    console.error("Export error:", error);
-    toast.error("Server error");
-  }
-};
+  };
 
   return (
     <AdminLayout>

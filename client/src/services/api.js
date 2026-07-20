@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:5000/api",
+  baseURL: "https://leave-management-system-cp8o.onrender.com/api",
 });
 
 // Automatically attach token to every request

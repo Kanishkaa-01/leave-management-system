@@ -9,11 +9,14 @@ function LeaveHistory() {
 
   useEffect(() => {
     if (!id) return;
-    fetch(`http://localhost:5000/api/leaves/history/${id}`, {
-      headers: {
-        Authorization: "Bearer " + token,
+    fetch(
+      `https://leave-management-system-cp8o.onrender.com/api/leaves/history/${id}`,
+      {
+        headers: {
+          Authorization: "Bearer " + token,
+        },
       },
-    })
+    )
       .then((res) => res.json())
       .then((data) => setHistory(data.history || []));
   }, [id, token]);

@@ -31,11 +31,14 @@ function FacultyCalendar() {
 
   const fetchLeaves = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/leaves/my", {
-        headers: {
-          Authorization: "Bearer " + localStorage.getItem("token"),
+      const res = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/leaves/my",
+        {
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token"),
+          },
         },
-      });
+      );
 
       const data = await res.json();
 

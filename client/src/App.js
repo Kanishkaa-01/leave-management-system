@@ -40,73 +40,64 @@ import { NotificationContext } from "./context/NotificationContext";
 import AdminViewFaculty from "./pages/AdminViewFaculty";
 
 function App() {
-
   const { setNotifications, addNotification } = useContext(NotificationContext);
   useEffect(() => {
+    const fetchNotifications = async () => {
+      const token = localStorage.getItem("token");
 
-  const fetchNotifications = async () => {
+      if (!token) return;
 
-    const token = localStorage.getItem("token");
+      try {
+        const res = await fetch(
+          "https://leave-management-system-cp8o.onrender.com/api/notifications",
+          {
+            headers: {
+              Authorization: "Bearer " + token,
+            },
+          },
+        );
 
-    if (!token) return;
+        const data = await res.json();
 
-    try {
-
-      const res = await fetch("http://localhost:5000/api/notifications", {
-        headers: {
-          Authorization: "Bearer " + token,
-        },
-      });
-
-      const data = await res.json();
-
-      if (res.ok) {
-        setNotifications(data.notifications || []);
+        if (res.ok) {
+          setNotifications(data.notifications || []);
+        }
+      } catch (error) {
+        console.error("Notification fetch error:", error);
       }
+    };
 
-    } catch (error) {
-      console.error("Notification fetch error:", error);
+    fetchNotifications();
+  }, [setNotifications]);
+
+  useEffect(() => {
+    const userId = localStorage.getItem("userId");
+
+    if (!userId) return;
+
+    //Disconnect previous socket if exists
+    if (socket.connected) {
+      socket.disconnect();
     }
 
-  };
+    //Reconnect socket
+    socket.connect();
 
-  fetchNotifications();
+    socket.emit("register", userId);
 
-}, [setNotifications]);
+    const handleNotification = (notification) => {
+      addNotification(notification);
 
-useEffect(() => {
+      toast.success(notification.message || "New notification 🔔");
+    };
 
-  const userId = localStorage.getItem("userId");
+    socket.off("new_notification");
+    socket.on("new_notification", handleNotification);
 
-  if (!userId) return;
-
-  //Disconnect previous socket if exists
-  if (socket.connected) {
-    socket.disconnect();
-  }
-
-  //Reconnect socket
-  socket.connect();
-
-  socket.emit("register", userId);
-
-const handleNotification = (notification) => {
-
-  addNotification(notification);
-
-  toast.success(notification.message || "New notification 🔔");
-
-};
-
-socket.off("new_notification");
-socket.on("new_notification", handleNotification);
-
-return () => {
-  socket.off("new_notification", handleNotification);
-};
-
-}, [addNotification]);
-
+    return () => {
+      socket.off("new_notification", handleNotification);
+    };
+  }, [addNotification]);
 
   return (
     <Router>
@@ -332,8 +323,8 @@ return () => {
           }
         />
 
-          {/*Admin Edit User */}
-          <Route
+        {/*Admin Edit User */}
+        <Route
           path="/admin/users/edit/:id"
           element={
             <ProtectedRoute allowedRoles={["admin"]}>
@@ -407,8 +398,8 @@ return () => {
             </ProtectedRoute>
           }
         />
-          
-          {/* Admin Profile */}
+
+        {/* Admin Profile */}
         <Route
           path="/admin/profile"
           element={
@@ -416,9 +407,9 @@ return () => {
               <AdminProfile />
             </ProtectedRoute>
           }
-         />
+        />
 
-         {/* Admin View Faculty */}
+        {/* Admin View Faculty */}
         <Route
           path="/admin/departments/faculty/:id"
           element={
@@ -428,15 +419,9 @@ return () => {
           }
         />
 
-          {/* Forgot Password */}
-        <Route
-          path="/forgot-password"
-          element={
-              <ForgotPassword />
-          }
-        />
+        {/* Forgot Password */}
+        <Route path="/forgot-password" element={<ForgotPassword />} />
       </Routes>
-
     </Router>
   );
 }

@@ -84,7 +84,7 @@ function FacultyLayout({ children }) {
                 <img
                   src={
                     user?.profilePhoto
-                      ? `http://localhost:5000/uploads/${user.profilePhoto}`
+                      ? `https://leave-management-system-cp8o.onrender.com/uploads/${user.profilePhoto}`
                       : `https://ui-avatars.com/api/?name=${user?.name}&background=ffffff&color=4f46e5&size=128`
                   }
                   alt="Profile"

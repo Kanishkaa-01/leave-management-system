@@ -30,22 +30,28 @@ function Notifications() {
       try {
         const token = localStorage.getItem("token");
 
-        const res = await fetch("http://localhost:5000/api/notifications", {
-          headers: {
-            Authorization: "Bearer " + token,
+        const res = await fetch(
+          "https://leave-management-system-cp8o.onrender.com/api/notifications",
+          {
+            headers: {
+              Authorization: "Bearer " + token,
+            },
           },
-        });
+        );
 
         const data = await res.json();
 
         const notificationsData = data.notifications || [];
 
-        await fetch("http://localhost:5000/api/notifications/read-all", {
-          method: "PUT",
-          headers: {
-            Authorization: "Bearer " + token,
+        await fetch(
+          "https://leave-management-system-cp8o.onrender.com/api/notifications/read-all",
+          {
+            method: "PUT",
+            headers: {
+              Authorization: "Bearer " + token,
+            },
           },
-        });
+        );
 
         const updatedNotifications = notificationsData.map((n) => ({
           ...n,
@@ -75,7 +81,7 @@ function Notifications() {
     const handleNewNotification = async (newNotification) => {
       try {
         await fetch(
-          `http://localhost:5000/api/notifications/read/${newNotification._id}`,
+          `https://leave-management-system-cp8o.onrender.com/api/notifications/read/${newNotification._id}`,
           {
             method: "PUT",
             headers: {
@@ -133,12 +139,15 @@ function Notifications() {
   // ================= MARK AS READ =================
   const markAsRead = async (id) => {
     try {
-      await fetch(`http://localhost:5000/api/notifications/read/${id}`, {
-        method: "PUT",
-        headers: {
-          Authorization: "Bearer " + localStorage.getItem("token"),
+      await fetch(
+        `https://leave-management-system-cp8o.onrender.com/api/notifications/read/${id}`,
+        {
+          method: "PUT",
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token"),
+          },
         },
-      });
+      );
 
       setNotifications((prev) =>
         prev.map((n) => (n._id === id ? { ...n, read: true } : n)),

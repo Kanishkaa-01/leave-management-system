@@ -28,9 +28,12 @@ function FacultyDashboard() {
     const token = localStorage.getItem("token");
 
     try {
-      const leavesRes = await fetch("http://localhost:5000/api/leaves/my", {
-        headers: { Authorization: "Bearer " + token },
-      });
+      const leavesRes = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/leaves/my",
+        {
+          headers: { Authorization: "Bearer " + token },
+        },
+      );
 
       if (!leavesRes.ok) {
         throw new Error("Failed to fetch leaves");

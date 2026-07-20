@@ -58,18 +58,21 @@ function AddDepartment() {
     setLoading(true);
 
     try {
-      const res = await fetch("http://localhost:5000/api/departments", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + token,
+      const res = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/departments",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + token,
+          },
+          body: JSON.stringify({
+            ...form,
+            name: form.name.trim(),
+            hodName: hodName.trim(),
+          }),
         },
-        body: JSON.stringify({
-          ...form,
-          name: form.name.trim(),
-          hodName: hodName.trim(),
-        }),
-      });
+      );
 
       const data = await res.json();
 

@@ -20,11 +20,14 @@ function ApplyLeave() {
   // ================= FETCH PROFILE =================
   const fetchProfile = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/users/profile", {
-        headers: {
-          Authorization: "Bearer " + localStorage.getItem("token"),
+      const res = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/users/profile",
+        {
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token"),
+          },
         },
-      });
+      );
 
       const data = await res.json();
 
@@ -52,7 +55,7 @@ function ApplyLeave() {
 
       try {
         const res = await fetch(
-          "http://localhost:5000/api/leaves/preview-days",
+          "https://leave-management-system-cp8o.onrender.com/api/leaves/preview-days",
           {
             method: "POST",
             headers: {
@@ -112,13 +115,16 @@ function ApplyLeave() {
         formData.append("document", document);
       }
 
-      const res = await fetch("http://localhost:5000/api/leaves/apply", {
-        method: "POST",
-        headers: {
-          Authorization: "Bearer " + localStorage.getItem("token"),
+      const res = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/leaves/apply",
+        {
+          method: "POST",
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token"),
+          },
+          body: formData,
         },
-        body: formData,
-      });
+      );
 
       const data = await res.json();
 
@@ -127,7 +133,7 @@ function ApplyLeave() {
         return;
       }
 
-      toast.success("Leave Applied Successfully!");
+      toast.success("Leave applied successfully");
 
       setForm({
         leaveType: "casual",
@@ -163,7 +169,9 @@ function ApplyLeave() {
       <div className="grid md:grid-cols-3 gap-6">
         {/* ================= APPLY FORM ================= */}
         <div className="md:col-span-2 bg-white p-8 rounded-xl shadow-lg">
-          <h1 className="text-2xl font-bold mb-6 text-indigo-900">Apply Leave</h1>
+          <h1 className="text-2xl font-bold mb-6 text-indigo-900">
+            Apply Leave
+          </h1>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <select

@@ -15,11 +15,14 @@ function HODFaculty() {
   // ================= FETCH FACULTY =================
   const fetchFaculty = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/users/faculty", {
-        headers: {
-          Authorization: "Bearer " + localStorage.getItem("token"),
+      const res = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/users/faculty",
+        {
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token"),
+          },
         },
-      });
+      );
 
       const data = await res.json();
 
@@ -43,7 +46,7 @@ function HODFaculty() {
       setDeleting(true);
 
       const res = await fetch(
-        `http://localhost:5000/api/users/faculty/${deleteModal._id}`,
+        `https://leave-management-system-cp8o.onrender.com/api/users/faculty/${deleteModal._id}`,
         {
           method: "DELETE",
           headers: {

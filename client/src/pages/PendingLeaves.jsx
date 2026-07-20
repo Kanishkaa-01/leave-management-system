@@ -12,11 +12,14 @@ function PendingLeaves() {
   const fetchLeaves = async () => {
     try {
       setLoading(true);
-      const res = await fetch("http://localhost:5000/api/leaves/pending", {
-        headers: {
-          Authorization: "Bearer " + localStorage.getItem("token"),
+      const res = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/leaves/pending",
+        {
+          headers: {
+            Authorization: "Bearer " + localStorage.getItem("token"),
+          },
         },
-      });
+      );
 
       const data = await res.json();
       setLeaves(data.leaves || []);
@@ -47,14 +50,17 @@ function PendingLeaves() {
   const updateStatus = async (id, status) => {
     try {
       setLoadingId(id);
-      const res = await fetch(`http://localhost:5000/api/leaves/update/${id}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + localStorage.getItem("token"),
+      const res = await fetch(
+        `https://leave-management-system-cp8o.onrender.com/api/leaves/update/${id}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + localStorage.getItem("token"),
+          },
+          body: JSON.stringify({ status }),
         },
-        body: JSON.stringify({ status }),
-      });
+      );
 
       const data = await res.json();
 

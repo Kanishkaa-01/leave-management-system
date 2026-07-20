@@ -36,9 +36,12 @@ function AdminProfile() {
   // ================= FETCH PROFILE =================
   const fetchProfile = useCallback(async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/users/profile", {
-        headers: { Authorization: "Bearer " + token },
-      });
+      const res = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/users/profile",
+        {
+          headers: { Authorization: "Bearer " + token },
+        },
+      );
       const data = await res.json();
 
       if (!res.ok) {
@@ -83,14 +86,17 @@ function AdminProfile() {
         bloodGroup: profile.bloodGroup,
       };
 
-      const res = await fetch("http://localhost:5000/api/users/profile", {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + token,
+      const res = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/users/profile",
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + token,
+          },
+          body: JSON.stringify(updateData),
         },
-        body: JSON.stringify(updateData),
-      });
+      );
 
       const data = await res.json();
       if (!res.ok) {
@@ -142,7 +148,7 @@ function AdminProfile() {
       setSaving(true);
 
       const res = await fetch(
-        "http://localhost:5000/api/users/change-password",
+        "https://leave-management-system-cp8o.onrender.com/api/users/change-password",
         {
           method: "PUT",
           headers: {
@@ -234,7 +240,7 @@ function AdminProfile() {
                   <div className="w-full h-full rounded-[2.2rem] bg-white flex items-center justify-center text-red-600 overflow-hidden">
                     {profile?.profilePhoto ? (
                       <img
-                        src={`http://localhost:5000/uploads/${profile.profilePhoto}`}
+                        src={`https://leave-management-system-cp8o.onrender.com/uploads/${profile.profilePhoto}`}
                         alt="avatar"
                         className="w-full h-full object-cover rounded-[2.2rem]"
                       />

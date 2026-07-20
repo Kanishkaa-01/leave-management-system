@@ -1,7 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import socket from "../socket";
-import { LayoutDashboard, Users, Building2, BarChart3, User, ClipboardList, LogOut } from "lucide-react";
+import {
+  LayoutDashboard,
+  Users,
+  Building2,
+  BarChart3,
+  User,
+  ClipboardList,
+  LogOut,
+} from "lucide-react";
 
 function AdminLayout({ children }) {
   const [open, setOpen] = useState(true);
@@ -25,13 +33,16 @@ function AdminLayout({ children }) {
     if (userId) socket.emit("register", userId);
     return () => socket.off("new_notification");
   }, []);
-  
 
   const menuItems = [
     { name: "Dashboard", path: "/admin", icon: LayoutDashboard },
     { name: "Users", path: "/admin/users", icon: Users },
     { name: "Departments", path: "/admin/departments", icon: Building2 },
-    { name: "Leave Records", path: "/admin/leave-records", icon: ClipboardList },
+    {
+      name: "Leave Records",
+      path: "/admin/leave-records",
+      icon: ClipboardList,
+    },
     { name: "Reports", path: "/admin/monthly-report", icon: BarChart3 },
   ];
 
@@ -53,7 +64,7 @@ function AdminLayout({ children }) {
                 <img
                   src={
                     user?.profilePhoto
-                      ? `http://localhost:5000/uploads/${user.profilePhoto}`
+                      ? `https://leave-management-system-cp8o.onrender.com/uploads/${user.profilePhoto}`
                       : `https://ui-avatars.com/api/?name=${user?.name}&background=ef4444&color=ffffff&size=128`
                   }
                   alt="Profile"

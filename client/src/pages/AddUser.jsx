@@ -20,9 +20,12 @@ function AddUser() {
 
   useEffect(() => {
     const fetchDepartments = async () => {
-      const res = await fetch("http://localhost:5000/api/departments", {
-        headers: { Authorization: "Bearer " + token },
-      });
+      const res = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/departments",
+        {
+          headers: { Authorization: "Bearer " + token },
+        },
+      );
 
       const data = await res.json();
       setDepartments(data);
@@ -79,20 +82,23 @@ function AddUser() {
     setLoading(true);
 
     try {
-      const res = await fetch("http://localhost:5000/api/admin/users", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + token,
+      const res = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/admin/users",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + token,
+          },
+          body: JSON.stringify({
+            ...form,
+            name: form.name.trim(),
+            email: form.email.trim(),
+            role: form.role.toLowerCase(),
+            department: form.role === "admin" ? null : form.department,
+          }),
         },
-        body: JSON.stringify({
-          ...form,
-          name: form.name.trim(),
-          email: form.email.trim(),
-          role: form.role.toLowerCase(),
-          department: form.role === "admin" ? null : form.department,
-        }),
-      });
+      );
 
       const data = await res.json();
 

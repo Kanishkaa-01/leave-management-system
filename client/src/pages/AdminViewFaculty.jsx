@@ -17,7 +17,7 @@ function AdminViewFaculty() {
   const fetchFaculty = useCallback(async () => {
     try {
       const res = await fetch(
-        `http://localhost:5000/api/users/department/${id}`,
+        `https://leave-management-system-cp8o.onrender.com/api/users/department/${id}`,
         {
           headers: {
             Authorization: "Bearer " + localStorage.getItem("token"),
@@ -194,8 +194,14 @@ function AdminViewFaculty() {
       </div>
 
       {showModal && selectedFaculty && (
-        <div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50" onClick={() => setShowModal(false)}>
-          <div className="bg-white rounded-xl shadow-xl w-[500px] p-6" onClick={(e) => e.stopPropagation()}>
+        <div
+          className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50"
+          onClick={() => setShowModal(false)}
+        >
+          <div
+            className="bg-white rounded-xl shadow-xl w-[500px] p-6"
+            onClick={(e) => e.stopPropagation()}
+          >
             {/* Header */}
 
             <div className="flex justify-between items-center mb-4">

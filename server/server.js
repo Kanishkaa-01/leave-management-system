@@ -25,7 +25,7 @@ const app = express();
 const server = http.createServer(app); 
 const io = new Server(server, {
   cors: {
-    origin: "http://localhost:3000", // frontend URL
+    origin: "*", // frontend URL
     methods: ["GET", "POST", "PUT", "DELETE"],
   },
 });
@@ -80,7 +80,7 @@ app.use("/api/reports/analytics", reportAnalyticsRoutes);
 
 // ================= TEST ROUTE =================
 app.get("/", (req, res) => {
-  res.send("Backend is working 🚀");
+  res.send("Backend is working!");
 });
 
 // Protected Route (Admin Only)
@@ -89,7 +89,7 @@ app.get(
   protect,
   authorizeRoles("admin"),
   (req, res) => {
-    res.json({ message: "Welcome Admin 🎉" });
+    res.json({ message: "Welcome Admin!" });
   }
 );
 

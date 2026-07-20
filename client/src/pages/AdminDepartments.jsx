@@ -19,9 +19,12 @@ function AdminDepartments() {
     try {
       setLoading(true);
 
-      const res = await fetch("http://localhost:5000/api/departments", {
-        headers: { Authorization: "Bearer " + token },
-      });
+      const res = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/departments",
+        {
+          headers: { Authorization: "Bearer " + token },
+        },
+      );
 
       const data = await res.json();
 
@@ -46,7 +49,7 @@ function AdminDepartments() {
   const handleDeleteDepartment = async () => {
     try {
       const res = await fetch(
-        `http://localhost:5000/api/departments/${selectedDepartment._id}`,
+        `https://leave-management-system-cp8o.onrender.com/api/departments/${selectedDepartment._id}`,
         {
           method: "DELETE",
           headers: {

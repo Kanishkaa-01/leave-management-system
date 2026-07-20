@@ -17,18 +17,21 @@ ChartJS.register(
   Legend,
   CategoryScale,
   LinearScale,
-  BarElement
+  BarElement,
 );
 
 function FacultyAnalytics() {
   const [analytics, setAnalytics] = useState(null);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/reports/analytics/faculty", {
-      headers: {
-        Authorization: "Bearer " + localStorage.getItem("token"),
+    fetch(
+      "https://leave-management-system-cp8o.onrender.com/api/reports/analytics/faculty",
+      {
+        headers: {
+          Authorization: "Bearer " + localStorage.getItem("token"),
+        },
       },
-    })
+    )
       .then((res) => res.json())
       .then((data) => {
         setAnalytics(data);
@@ -83,8 +86,18 @@ function FacultyAnalytics() {
   // ================= YEARLY TREND =================
   const monthNames = [
     "",
-    "Jan", "Feb", "Mar", "Apr", "May",
-    "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
   ];
 
   const yearlyData = {
@@ -120,7 +133,6 @@ function FacultyAnalytics() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-
         {/* Leave Type Breakdown */}
         <div className="bg-white p-6 rounded-2xl shadow-md border border-gray-100">
           <h2 className="font-semibold text-gray-800 mb-4">
@@ -152,15 +164,12 @@ function FacultyAnalytics() {
               data={{
                 labels: [
                   `Taken (${taken} Days)`,
-                  `Remaining (${remaining} Days)`
+                  `Remaining (${remaining} Days)`,
                 ],
                 datasets: [
                   {
                     data: [taken, remaining],
-                    backgroundColor: [
-                      "#fbbf24",
-                      "#22c55e"
-                    ],
+                    backgroundColor: ["#fbbf24", "#22c55e"],
                     borderWidth: 4,
                     borderColor: "#ffffff",
                     hoverOffset: 18,
@@ -206,7 +215,6 @@ function FacultyAnalytics() {
             </p>
           </div>
         </div>
-
       </div>
     </FacultyLayout>
   );

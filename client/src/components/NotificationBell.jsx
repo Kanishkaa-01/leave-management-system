@@ -18,33 +18,36 @@ function NotificationBell() {
     resetUnread,
   } = useContext(NotificationContext);
 
-// ================= FETCH NOTIFICATIONS =================
-const fetchNotifications = useCallback(async () => {
-  try {
-    const token = localStorage.getItem("token");
-    if (!token) return;
+  // ================= FETCH NOTIFICATIONS =================
+  const fetchNotifications = useCallback(async () => {
+    try {
+      const token = localStorage.getItem("token");
+      if (!token) return;
 
-    const res = await fetch("http://localhost:5000/api/notifications", {
-      headers: {
-        Authorization: "Bearer " + token,
-      },
-    });
+      const res = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/notifications",
+        {
+          headers: {
+            Authorization: "Bearer " + token,
+          },
+        },
+      );
 
-    if (res.status === 401) return;
+      if (res.status === 401) return;
 
-    const data = await res.json();
+      const data = await res.json();
 
-    if (res.ok) {
-      const list = data.notifications || [];
+      if (res.ok) {
+        const list = data.notifications || [];
 
-      setNotifications(list);
-      setUnreadCount(list.filter((n) => !n.read).length);
+        setNotifications(list);
+        setUnreadCount(list.filter((n) => !n.read).length);
+      }
+    } catch (error) {
+      console.error("Notification fetch error:", error);
+      toast.error("Failed to load notifications");
     }
-  } catch (error) {
-    console.error("Notification fetch error:", error);
-    toast.error("Failed to load notifications");
-  }
-}, [setNotifications, setUnreadCount]);
+  }, [setNotifications, setUnreadCount]);
 
   // ================= SOCKET + INITIAL LOAD =================
   useEffect(() => {
@@ -62,7 +65,6 @@ const fetchNotifications = useCallback(async () => {
         const exists = prev.some((n) => n._id === newNotification._id);
         if (exists) return prev;
 
-  
         toast.success(newNotification.message || "New notification 🔔");
 
         return [newNotification, ...prev];
@@ -83,18 +85,21 @@ const fetchNotifications = useCallback(async () => {
       const token = localStorage.getItem("token");
       if (!token) return;
 
-      await fetch(`http://localhost:5000/api/notifications/read/${id}`, {
-        method: "PUT",
-        headers: {
-          Authorization: "Bearer " + token,
+      await fetch(
+        `https://leave-management-system-cp8o.onrender.com/api/notifications/read/${id}`,
+        {
+          method: "PUT",
+          headers: {
+            Authorization: "Bearer " + token,
+          },
         },
-      });
+      );
 
       setNotifications((prev) =>
         prev.map((n) => (n._id === id ? { ...n, read: true } : n)),
       );
 
-      if(unreadCount > 0) {
+      if (unreadCount > 0) {
         decrementUnread();
       }
     } catch {
@@ -108,12 +113,15 @@ const fetchNotifications = useCallback(async () => {
       const token = localStorage.getItem("token");
       if (!token) return;
 
-      await fetch("http://localhost:5000/api/notifications/read-all", {
-        method: "PUT",
-        headers: {
-          Authorization: "Bearer " + token,
+      await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/notifications/read-all",
+        {
+          method: "PUT",
+          headers: {
+            Authorization: "Bearer " + token,
+          },
         },
-      });
+      );
 
       setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
 

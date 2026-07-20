@@ -29,17 +29,20 @@ function RuiaLogin() {
     try {
       setLoading(true);
 
-      const res = await fetch("http://localhost:5000/api/auth/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const res = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/auth/login",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email: email.trim(),
+            password: password.trim(),
+            role: role.toLowerCase().trim(),
+          }),
         },
-        body: JSON.stringify({
-          email:email.trim(),
-          password:password.trim(),
-          role: role.toLowerCase().trim(),
-        }),
-      });
+      );
 
       const data = await res.json();
 

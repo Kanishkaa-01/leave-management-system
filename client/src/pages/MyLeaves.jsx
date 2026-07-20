@@ -29,9 +29,12 @@ function MyLeaves() {
   useEffect(() => {
     const fetchLeaves = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/leaves/my", {
-          headers: { Authorization: "Bearer " + token },
-        });
+        const res = await fetch(
+          "https://leave-management-system-cp8o.onrender.com/api/leaves/my",
+          {
+            headers: { Authorization: "Bearer " + token },
+          },
+        );
 
         const data = await res.json();
         setLeaves(data.leaves || []);
@@ -75,7 +78,7 @@ function MyLeaves() {
     setCancelling(true);
     try {
       const response = await fetch(
-        `http://localhost:5000/api/leaves/cancel/${selectedLeave._id}`,
+        `https://leave-management-system-cp8o.onrender.com/api/leaves/cancel/${selectedLeave._id}`,
         {
           method: "PUT",
           headers: {
@@ -91,9 +94,12 @@ function MyLeaves() {
         return;
       }
 
-      const res = await fetch("http://localhost:5000/api/leaves/my", {
-        headers: { Authorization: "Bearer " + token },
-      });
+      const res = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/leaves/my",
+        {
+          headers: { Authorization: "Bearer " + token },
+        },
+      );
 
       const data = await res.json();
       setLeaves(data.leaves || []);

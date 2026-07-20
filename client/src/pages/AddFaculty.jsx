@@ -116,14 +116,17 @@ function AddFaculty() {
         leaveBalance: form.leaveBalance,
       };
 
-      const res = await fetch("http://localhost:5000/api/users/faculty", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + localStorage.getItem("token"),
+      const res = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/users/faculty",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + localStorage.getItem("token"),
+          },
+          body: JSON.stringify(payload),
         },
-        body: JSON.stringify(payload),
-      });
+      );
 
       const data = await res.json();
 
@@ -133,7 +136,7 @@ function AddFaculty() {
       }
 
       setSuccess(true);
-      toast.success("Faculty Added Successfully!");
+      toast.success("Faculty added successfully");
 
       setTimeout(() => {
         navigate("/hod/faculty");

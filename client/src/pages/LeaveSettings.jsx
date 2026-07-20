@@ -21,9 +21,12 @@ function LeaveSettings() {
   // ================= FETCH =================
   const fetchLeaveTypes = useCallback(async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/leave-types", {
-        headers: { Authorization: "Bearer " + token },
-      });
+      const res = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/leave-types",
+        {
+          headers: { Authorization: "Bearer " + token },
+        },
+      );
 
       const data = await res.json();
       setLeaveTypes(data);
@@ -70,18 +73,21 @@ function LeaveSettings() {
     setLoading(true);
 
     try {
-      const res = await fetch("http://localhost:5000/api/leave-types", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + token,
+      const res = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/leave-types",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + token,
+          },
+          body: JSON.stringify({
+            ...form,
+            name: form.name.trim(),
+            code: form.code.trim().toUpperCase(),
+          }),
         },
-        body: JSON.stringify({
-          ...form,
-          name: form.name.trim(),
-          code: form.code.trim().toUpperCase(),
-        }),
-      });
+      );
 
       if (!res.ok) {
         toast.error("Creation failed");
@@ -112,10 +118,13 @@ function LeaveSettings() {
     if (!window.confirm("Delete this leave type?")) return;
 
     try {
-      await fetch(`http://localhost:5000/api/leave-types/${id}`, {
-        method: "DELETE",
-        headers: { Authorization: "Bearer " + token },
-      });
+      await fetch(
+        `https://leave-management-system-cp8o.onrender.com/api/leave-types/${id}`,
+        {
+          method: "DELETE",
+          headers: { Authorization: "Bearer " + token },
+        },
+      );
 
       toast.success("Leave Type Deleted");
       fetchLeaveTypes();
@@ -143,9 +152,7 @@ function LeaveSettings() {
             </label>
             <input
               value={form.name}
-              onChange={(e) =>
-                setForm({ ...form, name: e.target.value })
-              }
+              onChange={(e) => setForm({ ...form, name: e.target.value })}
               className="border p-3 w-full rounded-lg"
             />
           </div>
@@ -203,9 +210,7 @@ function LeaveSettings() {
               <input
                 type="checkbox"
                 checked={form.isPaid}
-                onChange={(e) =>
-                  setForm({ ...form, isPaid: e.target.checked })
-                }
+                onChange={(e) => setForm({ ...form, isPaid: e.target.checked })}
               />
               Paid Leave
             </label>
@@ -235,9 +240,7 @@ function LeaveSettings() {
 
         {/* TABLE */}
         <div className="bg-white rounded-2xl shadow p-6">
-          <h2 className="text-lg font-semibold mb-4">
-            Existing Leave Types
-          </h2>
+          <h2 className="text-lg font-semibold mb-4">Existing Leave Types</h2>
 
           <table className="w-full text-left">
             <thead className="bg-gray-100 text-sm">

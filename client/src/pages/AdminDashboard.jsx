@@ -19,11 +19,14 @@ function AdminDashboard() {
   useEffect(() => {
     const fetchDashboard = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/admin/dashboard", {
-          headers: {
-            Authorization: "Bearer " + token,
+        const res = await fetch(
+          "https://leave-management-system-cp8o.onrender.com/api/admin/dashboard",
+          {
+            headers: {
+              Authorization: "Bearer " + token,
+            },
           },
-        });
+        );
 
         const data = await res.json();
 
@@ -39,11 +42,14 @@ function AdminDashboard() {
 
     const fetchTodayLeaves = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/leaves/today", {
-          headers: {
-            Authorization: "Bearer " + token,
+        const res = await fetch(
+          "https://leave-management-system-cp8o.onrender.com/api/leaves/today",
+          {
+            headers: {
+              Authorization: "Bearer " + token,
+            },
           },
-        });
+        );
 
         const data = await res.json();
 
@@ -136,7 +142,6 @@ function AdminDashboard() {
             </div>
 
             <div className="w-full">
-              
               {/* HEADER ROW */}
               <div className="grid grid-cols-[1.5fr_1fr_1fr_1.2fr] bg-gray-50 rounded-lg text-gray-800 mb-2 border border-gray-100 px-4">
                 <div className="py-3 text-sm font-bold uppercase tracking-wider">

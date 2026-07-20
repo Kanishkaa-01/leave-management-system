@@ -15,10 +15,10 @@ function AdminTodayLeaves() {
       setLoading(true);
 
       const res = await fetch(
-        "http://localhost:5000/api/leaves/admin/today",
+        "https://leave-management-system-cp8o.onrender.com/api/leaves/admin/today",
         {
           headers: { Authorization: "Bearer " + token },
-        }
+        },
       );
 
       const data = await res.json();
@@ -74,22 +74,12 @@ function AdminTodayLeaves() {
             <tbody>
               {leaves.map((l) => (
                 <tr key={l._id} className="border-t hover:bg-gray-50">
-                  <td className="p-4 font-medium">
-                    {l.faculty?.name || "-"}
-                  </td>
+                  <td className="p-4 font-medium">{l.faculty?.name || "-"}</td>
                   <td>{l.department?.name || "-"}</td>
                   <td className="capitalize">{l.leaveType}</td>
-                  <td>
-                    {l.isHalfDay
-                      ? `Yes (${l.halfDaySession})`
-                      : "No"}
-                  </td>
-                  <td>
-                    {new Date(l.fromDate).toLocaleDateString()}
-                  </td>
-                  <td>
-                    {new Date(l.toDate).toLocaleDateString()}
-                  </td>
+                  <td>{l.isHalfDay ? `Yes (${l.halfDaySession})` : "No"}</td>
+                  <td>{new Date(l.fromDate).toLocaleDateString()}</td>
+                  <td>{new Date(l.toDate).toLocaleDateString()}</td>
                 </tr>
               ))}
             </tbody>

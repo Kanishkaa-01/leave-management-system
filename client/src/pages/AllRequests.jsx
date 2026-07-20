@@ -31,7 +31,7 @@ function AllRequests() {
       });
 
       const res = await fetch(
-        `http://localhost:5000/api/reports/leaves?${query.toString()}`,
+        `https://leave-management-system-cp8o.onrender.com/api/reports/leaves?${query.toString()}`,
         {
           headers: {
             Authorization: "Bearer " + localStorage.getItem("token"),
@@ -77,7 +77,7 @@ function AllRequests() {
       });
 
       const res = await fetch(
-        `http://localhost:5000/api/leaves/all?${queryParams}`,
+        `https://leave-management-system-cp8o.onrender.com/api/leaves/all?${queryParams}`,
         {
           headers: {
             Authorization: "Bearer " + localStorage.getItem("token"),
@@ -166,7 +166,9 @@ function AllRequests() {
     <HODLayout>
       {/* ================= HEADER ================= */}
       <div className="mb-6">
-        <h1 className="text-4xl font-bold text-blue-900 tracking-tight">All Leave Requests</h1>
+        <h1 className="text-4xl font-bold text-blue-900 tracking-tight">
+          All Leave Requests
+        </h1>
         <p className="text-gray-500 mt-2">
           View complete leave history of your department
         </p>
@@ -292,7 +294,9 @@ function AllRequests() {
                     className="hover:bg-gray-50/80 transition-colors"
                   >
                     <td className="p-5">
-                      <div className="font-bold text-gray-900">{leave.faculty?.name}</div>
+                      <div className="font-bold text-gray-900">
+                        {leave.faculty?.name}
+                      </div>
                       <div className="text-xs text-gray-500 lowercase">
                         {leave.faculty?.email}
                       </div>
@@ -306,9 +310,17 @@ function AllRequests() {
 
                     <td className="p-5 text-center text-sm text-gray-600 font-medium">
                       <div className="whitespace-nowrap">
-                        {new Date(leave.fromDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
+                        {new Date(leave.fromDate).toLocaleDateString("en-GB", {
+                          day: "2-digit",
+                          month: "short",
+                          year: "numeric",
+                        })}
                         <span className="mx-2 text-gray-400">—</span>
-                        {new Date(leave.toDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
+                        {new Date(leave.toDate).toLocaleDateString("en-GB", {
+                          day: "2-digit",
+                          month: "short",
+                          year: "numeric",
+                        })}
                       </div>
                     </td>
 
@@ -321,14 +333,24 @@ function AllRequests() {
                     <td className="p-5 text-center">
                       {leave.document ? (
                         <a
-                          href={`http://localhost:5000/uploads/${leave.document}`}
+                          href={`https://leave-management-system-cp8o.onrender.com/uploads/${leave.document}`}
                           target="_blank"
                           rel="noreferrer"
                           className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 text-sm font-bold transition-colors"
                         >
                           View
-                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                          <svg
+                            className="w-4 h-4"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="2"
+                              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                            />
                           </svg>
                         </a>
                       ) : (

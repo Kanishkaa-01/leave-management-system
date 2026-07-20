@@ -31,9 +31,12 @@ function AdminUsers() {
     try {
       setLoading(true);
 
-      const res = await fetch("http://localhost:5000/api/admin/users", {
-        headers: { Authorization: "Bearer " + token },
-      });
+      const res = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/admin/users",
+        {
+          headers: { Authorization: "Bearer " + token },
+        },
+      );
 
       const data = await res.json();
 
@@ -53,9 +56,12 @@ function AdminUsers() {
   // ================= FETCH DEPARTMENTS =================
   const fetchDepartments = useCallback(async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/departments", {
-        headers: { Authorization: "Bearer " + token },
-      });
+      const res = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/departments",
+        {
+          headers: { Authorization: "Bearer " + token },
+        },
+      );
 
       const data = await res.json();
 
@@ -109,7 +115,7 @@ function AdminUsers() {
       setDeleting(true);
 
       const res = await fetch(
-        `http://localhost:5000/api/admin/users/${selectedUser._id}`,
+        `https://leave-management-system-cp8o.onrender.com/api/admin/users/${selectedUser._id}`,
         {
           method: "DELETE",
           headers: { Authorization: "Bearer " + token },

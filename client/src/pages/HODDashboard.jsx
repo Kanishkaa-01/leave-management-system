@@ -36,17 +36,23 @@ function HODDashboard() {
 
     try {
       // Fetch stats
-      const statsRes = await fetch("http://localhost:5000/api/leaves/stats", {
-        headers: { Authorization: "Bearer " + token },
-      });
+      const statsRes = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/leaves/stats",
+        {
+          headers: { Authorization: "Bearer " + token },
+        },
+      );
 
       const statsData = await statsRes.json();
       setStats(statsData);
 
       // Fetch recent leaves
-      const recentRes = await fetch("http://localhost:5000/api/leaves/recent", {
-        headers: { Authorization: "Bearer " + token },
-      });
+      const recentRes = await fetch(
+        "https://leave-management-system-cp8o.onrender.com/api/leaves/recent",
+        {
+          headers: { Authorization: "Bearer " + token },
+        },
+      );
 
       const recentData = await recentRes.json();
       setRecentLeaves(recentData);
