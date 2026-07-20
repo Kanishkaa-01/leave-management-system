@@ -22,10 +22,10 @@ dotenv.config();
 connectDB();
 
 const app = express();
-const server = http.createServer(app); 
+const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: "*", // frontend URL
+    origin: "https://elms-ruia.vercel.app", // frontend URL
     methods: ["GET", "POST", "PUT", "DELETE"],
   },
 });
@@ -62,7 +62,12 @@ if (!fs.existsSync("uploads")) {
 }
 
 // ================= MIDDLEWARE =================
-app.use(cors());
+app.use(
+  cors({
+    origin: "https://elms-ruia.vercel.app",
+    credentials: true,
+  }),
+);
 app.use(express.json());
 app.use("/uploads", express.static("uploads"));
 
@@ -77,21 +82,15 @@ app.use("/api/holidays", holidayRoutes);
 app.use("/api/reports", reportRoutes);
 app.use("/api/reports/analytics", reportAnalyticsRoutes);
 
-
 // ================= TEST ROUTE =================
 app.get("/", (req, res) => {
   res.send("Backend is working!");
 });
 
 // Protected Route (Admin Only)
-app.get(
-  "/api/admin",
-  protect,
-  authorizeRoles("admin"),
-  (req, res) => {
-    res.json({ message: "Welcome Admin!" });
-  }
-);
+app.get("/api/admin", protect, authorizeRoles("admin"), (req, res) => {
+  res.json({ message: "Welcome Admin!" });
+});
 
 // Protected Route (All Roles)
 app.get(
@@ -100,7 +99,7 @@ app.get(
   authorizeRoles("faculty", "hod", "admin"),
   (req, res) => {
     res.json({ message: `Welcome ${req.user.role} ` });
-  }
+  },
 );
 
 const PORT = process.env.PORT || 5000;
