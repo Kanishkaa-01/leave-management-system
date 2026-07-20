@@ -12,6 +12,13 @@
 
 </p>
 
+<p align="center">
+
+[![Live Demo](https://img.shields.io/badge/Live-Demo-success?style=for-the-badge)](https://elms-ruia.vercel.app)
+[![Backend API](https://img.shields.io/badge/Backend-API-blue?style=for-the-badge)](https://leave-management-system-cp8o.onrender.com)
+
+</p>
+
 A MERN Stack-based **Employee Leave Management System** designed to automate and streamline the leave management process for educational institutions.
 
 Developed as an **Academic Field Project** for **Ramnarain Ruia Autonomous College, Mumbai**, the application provides a secure, role-based platform for managing the complete leave lifecycle—from leave application and approval workflows to leave balance tracking, notifications, analytics, and reporting. By replacing manual paperwork with an automated digital solution, the system improves efficiency, transparency, and administrative productivity while delivering an intuitive and responsive user experience.
@@ -26,6 +33,7 @@ Developed as an **Academic Field Project** for **Ramnarain Ruia Autonomous Colle
 - [Objectives](#objectives)
 - [Features](#features)
 - [Technology Stack](#technology-stack)
+- [Live Deployment](#live-deployment)
 - [Installation](#installation)
 - [User Roles](#user-roles)
 - [Screenshots](#screenshots)
@@ -82,7 +90,7 @@ The objective was to develop a secure web-based application that simplifies the 
 * Digitize leave management
 * Reduce paperwork
 * Improve approval efficiency
-* Provide role-based access
+* Provide role-based access control
 * Maintain centralized leave records
 * Generate reports and analytics
 * Improve transparency
@@ -112,7 +120,7 @@ The objective was to develop a secure web-based application that simplifies the 
 - Automatic Leave Balance Updates
 - Leave Calendar
 - Faculty Dashboard
-- Receive Real Time Notifications
+- Receive Real-Time Notifications
 - Manage Profile
 
 ---
@@ -125,7 +133,7 @@ The objective was to develop a secure web-based application that simplifies the 
 - View Faculty Details
 - Monitor Department Leave Records
 - View Department Leave Calendar
-- Receive Real Time Notifications
+- Receive Real-Time Notifications
 - Manage Profile
 
 ---
@@ -156,7 +164,7 @@ The objective was to develop a secure web-based application that simplifies the 
 
 * Node.js
 * Express.js
-* JWT
+* JSON Web Token (JWT)
 * Bcrypt
 * Multer
 
@@ -166,6 +174,12 @@ The objective was to develop a secure web-based application that simplifies the 
 * Mongoose
 
 ---
+
+# Live Deployment
+
+- **Live Demo:** https://elms-ruia.vercel.app
+- **Backend API:** https://leave-management-system-cp8o.onrender.com
+> **Note:** The backend API is hosted on Render's free tier. The first request after a period of inactivity may take 30–60 seconds while the server wakes up.
 
 # Installation
 
@@ -348,7 +362,7 @@ npm start
 * Payroll Integration
 * Attendance Integration
 * Mobile Application
-* AI Leave Prediction
+* AI-based Leave Prediction
 
 ---
 
@@ -396,3 +410,5 @@ The application provides separate dashboards for each user role.
 - Password: `faculty@123`
 
 > **Note:** The demo accounts are intended for testing and evaluation purposes only.
+
+---
